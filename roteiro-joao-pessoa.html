@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="static/favicon.png">
+<link rel="apple-touch-icon" href="static/emblem.png">
+<style>body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important; }</style>
+<title>João Pessoa &amp; the Paraíba coast · Munay World Explorers</title>
+<meta name="claude:search" content="Sample itinerary page for Munay World Explorers in João Pessoa and the Paraíba coast, Brazil, simulating a private group of 7 travellers, with day-by-day plan, group price, inclusions, dates and FAQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Instrument+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Roteiro João Pessoa (2026-12-18), copiado de roteiro-japao.html; simula um grupo fechado de 7.
+     Estrutura seguindo "Página de roteiro" em estrutura-weroad.md.
+     Layout: hero com foto + bilhete de embarque; coluna de conteúdo + caixa de reserva fixa à direita. */
+  :root {
+    --paper: #edf0f1;
+    --surface: #ffffff;
+    --ink: #0f2333;
+    --muted: #4f606c;
+    --line: #c9d2d8;
+    --brass: #9c7019;
+    --sea: #2b6a73;
+    --torii: #b5562f;      /* terracota das falésias, só nos marcadores do mapa de rota */
+    --night: #0b1722;
+    --on-night: #f3efe6;
+    --on-night-muted: #b7c0c8;
+
+    --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+    --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+    --step-0: 1rem;
+    --step-1: 1.2rem;
+    --step-2: 1.6rem;
+    --step-3: clamp(1.9rem, 3.6vw, 2.6rem);
+    --step-4: clamp(2.4rem, 6.2vw, 4.6rem);
+    --gutter: clamp(16px, 4vw, 40px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #0c1720; --surface: #12212d; --ink: #e6ebee; --muted: #9caab4;
+      --line: #23343f; --brass: #d6a94e; --sea: #6fb3bb; --torii: #e0705e; --night: #060e15;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0c1720; --surface: #12212d; --ink: #e6ebee; --muted: #9caab4;
+    --line: #23343f; --brass: #d6a94e; --sea: #6fb3bb; --torii: #e0705e; --night: #060e15;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 130px; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: var(--step-0); line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.08; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+  .wrap { max-width: 1200px; margin-inline: auto; padding-inline: var(--gutter); }
+  .label { font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+  .tbd { font-family: var(--mono); font-size: .78rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+  .sample { font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sea); border: 1px solid currentColor; border-radius: 3px; padding: 2px 7px; white-space: nowrap; vertical-align: middle; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; font: 600 .95rem/1 var(--body); text-decoration: none; cursor: pointer;
+         padding: 15px 26px; border-radius: 2px; border: 1px solid var(--brass); background: var(--brass); color: #fff; transition: background .2s, color .2s; }
+  .btn:hover { background: transparent; color: var(--brass); }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--brass); color: var(--brass); }
+
+  .draft { background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-align: center; padding: 7px var(--gutter); }
+
+  /* Cabeçalho */
+  header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--paper) 90%, transparent);
+           backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; gap: 28px; height: 70px; }
+  .mark { font-family: var(--display); font-size: 1.3rem; letter-spacing: .28em; text-decoration: none; white-space: nowrap; }
+  .mark b { font-weight: 500; font-style: italic; letter-spacing: .1em; color: var(--brass); }
+  .nav ul { display: flex; gap: 26px; list-style: none; margin: 0 0 0 auto; padding: 0; font-size: .92rem; }
+  .nav ul a { text-decoration: none; color: var(--muted); }
+  .nav ul a:hover { color: var(--ink); }
+  .nav .btn { padding: 11px 18px; font-size: .85rem; }
+
+  /* Hero */
+  .hero { position: relative; background: var(--night); color: var(--on-night); overflow: hidden; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 40%; }
+  .hero::before { content: ""; position: absolute; inset: 0;
+                  background: linear-gradient(90deg, rgba(6,12,22,.86) 0%, rgba(6,12,22,.55) 45%, rgba(6,12,22,.05) 75%),
+                              linear-gradient(0deg, rgba(6,12,22,.7) 0%, transparent 35%); }
+  .hero-inner { position: relative; display: grid; gap: 18px; padding-block: clamp(56px, 9vw, 110px) clamp(40px, 5vw, 56px); }
+  .crumbs { font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--on-night-muted); display: flex; gap: 10px; flex-wrap: wrap; }
+  .crumbs a { text-decoration: none; }
+  .crumbs a:hover { color: var(--on-night); }
+  .hero h1 { font-size: var(--step-4); font-weight: 400; max-width: 14ch; }
+  .hero h1 em { font-style: italic; color: #f1d18f; }
+  .hero .lede { font-size: var(--step-1); color: #dfe3e6; max-width: 46ch; }
+  .hero .sample { color: #9fd3d9; }
+
+  /* Bilhete de embarque */
+  .pass { position: relative; display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); margin-top: clamp(28px, 4vw, 44px);
+          background: rgba(243,239,230,.96); color: #0f2333; border-radius: 6px; overflow: hidden; max-width: 920px; }
+  .pass > div { padding: 16px 20px; display: grid; gap: 4px; align-content: center; min-width: 0; }
+  .pass > div + div { border-left: 1.5px dashed #c9d2d8; }
+  .pass .k { font-family: var(--mono); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: #4f606c; }
+  .pass .v { font-size: 1rem; font-weight: 500; }
+  .pass .route { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 1.35rem; font-weight: 500; letter-spacing: .08em; }
+  .pass .route i { width: 46px; height: 1px; background: #9aa6ae; position: relative; }
+  .pass .route i::after { content: "✈"; position: absolute; left: 50%; top: -.72em; transform: translateX(-50%); font-style: normal; font-size: .8rem; color: #9c7019; background: rgba(243,239,230,1); padding-inline: 3px; }
+  .pass .tbd { color: #4f606c; border-color: #b8c3ca; }
+
+  /* Abas da página */
+  .tabs { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 71px); z-index: 15; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .tabs ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
+  .tabs a { display: block; padding-block: 15px; font-size: .9rem; text-decoration: none; color: var(--muted); white-space: nowrap; border-bottom: 2px solid transparent; }
+  .tabs a:hover { color: var(--ink); border-color: var(--brass); }
+
+  /* Corpo: conteúdo + reserva */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: clamp(32px, 5vw, 72px); padding-block: clamp(40px, 6vw, 72px) clamp(72px, 10vw, 120px); align-items: start; }
+  .content { display: grid; gap: clamp(64px, 8vw, 96px); min-width: 0; }
+  .block { display: grid; gap: 22px; min-width: 0; }
+  .block > header, .block-head { position: static; background: none; backdrop-filter: none; border: 0; display: grid; gap: 10px; }
+  .block h2 { font-size: var(--step-3); }
+  .block .note { color: var(--muted); font-size: .92rem; max-width: 60ch; }
+  .prose { display: grid; gap: 14px; max-width: 64ch; }
+
+  /* Perfil da viagem */
+  .meters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; margin: 0; }
+  .meters div { display: grid; gap: 6px; }
+  .meters dt { display: flex; justify-content: space-between; font-size: .92rem; }
+  .meters dt span { font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+  .meters dd { margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .meters dd i { height: 6px; background: var(--line); border-radius: 1px; }
+  .meters dd i.on { background: var(--brass); }
+
+  /* Galeria */
+  .gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: clamp(120px, 14vw, 170px); gap: 8px; }
+  .gallery figure { margin: 0; position: relative; overflow: hidden; background: var(--night); }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .gallery figure:hover img { transform: scale(1.04); }
+  .gallery figcaption { position: absolute; left: 10px; bottom: 8px; font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+  .g1 { grid-column: span 4; grid-row: span 2; }
+  .g2, .g3 { grid-column: span 2; }
+  .g4, .g5, .g6 { grid-column: span 2; }
+
+  /* Mapa da rota */
+  .routemap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; padding-top: 6px; }
+  .routemap::before { content: ""; position: absolute; left: 16.6%; right: 16.6%; top: 14px; height: 2px;
+                      background: repeating-linear-gradient(90deg, var(--torii) 0 10px, transparent 10px 16px); }
+  .stop { position: relative; display: grid; justify-items: center; gap: 6px; text-align: center; }
+  .stop::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 3px solid var(--torii); position: relative; z-index: 1; }
+  .stop b { font-family: var(--display); font-size: var(--step-2); font-weight: 500; line-height: 1; }
+  .stop span { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+
+  /* Dia a dia */
+  .days { border-top: 1px solid var(--line); }
+  .day { border-bottom: 1px solid var(--line); }
+  .day summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding-block: 20px; }
+  .day summary::-webkit-details-marker { display: none; }
+  .day .n { font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+  .day h3 { font-size: var(--step-1); font-weight: 500; }
+  .day .stay { font-family: var(--mono); font-size: .72rem; color: var(--muted); white-space: nowrap; }
+  .day summary::after { content: "+"; grid-column: 3; grid-row: 1; justify-self: end; font-family: var(--mono); color: var(--brass); display: none; }
+  .day-body { display: grid; gap: 14px; padding: 0 0 26px 88px; max-width: calc(64ch + 88px); color: var(--muted); }
+  .day-body .inc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .86rem; color: var(--ink); }
+  .day-body .inc strong { font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .disclaimer { font-size: .86rem; color: var(--muted); }
+
+  /* Incluído / não incluído */
+  .ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .ledger h3 { font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .ledger ul { list-style: none; margin: 0; padding: 0; }
+  .ledger li { display: flex; justify-content: space-between; gap: 14px; padding-block: 12px; border-bottom: 1px solid var(--line); font-size: .95rem; }
+  .ledger li::before { content: "✓"; color: var(--sea); font-weight: 600; }
+  .ledger .no li::before { content: "–"; color: var(--muted); }
+  .ledger li span:first-of-type { flex: 1; min-width: 0; }
+  .ideas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ideas span { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .88rem; background: var(--surface); }
+
+  /* Sanfonas (informações + FAQ) */
+  .acc details { border-bottom: 1px solid var(--line); }
+  .acc details:first-of-type { border-top: 1px solid var(--line); }
+  .acc summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding-block: 16px; font-weight: 500; }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc summary::after { content: "+"; font-family: var(--mono); color: var(--brass); }
+  .acc details[open] summary::after { content: "−"; }
+  .acc details > div { padding-bottom: 18px; color: var(--muted); display: grid; gap: 10px; max-width: 64ch; }
+  .acc ul { margin: 0; padding-left: 1.1em; }
+  .faq-group { display: grid; gap: 10px; }
+  .faq-group h3 { font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--brass); }
+  .faq-groups { display: grid; gap: 40px; }
+
+  /* Voos */
+  .flights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); background: var(--surface); }
+  .flights > div { padding: 22px; display: grid; gap: 4px; }
+  .flights > div + div { border-left: 1.5px dashed var(--line); }
+  .flights .code { font-family: var(--mono); font-size: 2rem; font-weight: 500; letter-spacing: .06em; line-height: 1.1; }
+  .flights .k { font-family: var(--mono); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+  /* Datas */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; min-width: 520px; }
+  th { text-align: left; font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  td { padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .84rem; color: var(--muted); }
+  .status span { display: inline-flex; align-items: center; gap: 7px; }
+  .status i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+
+  /* Reserva (lateral) */
+  .book { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 140px); display: grid; gap: 16px; padding: 24px; background: var(--surface); border: 1px solid var(--line); }
+  .book .from { display: grid; gap: 2px; }
+  .book .from .k { font-family: var(--mono); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .book .price { font-family: var(--display); font-size: var(--step-2); }
+  .book ul { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 8px; font-size: .88rem; color: var(--muted); }
+  .book ul li { display: flex; justify-content: space-between; gap: 10px; }
+  .book .btn { width: 100%; }
+
+  /* Outras viagens */
+  .others { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .others a { display: grid; gap: 8px; text-decoration: none; }
+  .others .ph { aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden; background: var(--night); }
+  .others img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .others b { font-family: var(--display); font-weight: 500; font-size: 1.05rem; line-height: 1.15; }
+  .others span { font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+  /* CTA final */
+  .final { position: relative; background: var(--night); color: var(--on-night); overflow: hidden; text-align: center; padding-block: clamp(80px, 12vw, 140px); }
+  .final img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; filter: brightness(.45) saturate(.9); }
+  .final .wrap { position: relative; display: grid; gap: 20px; justify-items: center; }
+  .final h2 { font-size: var(--step-4); font-weight: 400; }
+  .final h2 em { color: #f1d18f; }
+  .final p { color: var(--on-night-muted); }
+  .final .btn { border-color: #d9a94a; background: #d9a94a; color: #0b1722; }
+  .final .btn:hover { background: transparent; color: #f1d18f; }
+
+  footer { background: var(--night); color: var(--on-night-muted); border-top: 1px solid rgba(243,239,230,.12); padding-block: 40px 28px; font-size: .9rem; }
+  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: baseline; }
+  footer .mark { color: var(--on-night); }
+  footer .legal { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(243,239,230,.12); font-family: var(--mono); font-size: .72rem; }
+  footer .credits { margin-top: 10px; font-size: .66rem; line-height: 1.6; opacity: .8; }
+
+  @media (max-width: 980px) {
+    .nav ul { display: none; }
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .book { position: static; order: -1; }
+    .others { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pass { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pass > div:first-child { grid-column: 1 / -1; }
+    .pass > div + div { border-left: 0; border-top: 1.5px dashed #c9d2d8; }
+    .pass > div:nth-child(odd):not(:first-child) { border-left: 1.5px dashed #c9d2d8; }
+  }
+  @media (max-width: 620px) {
+    .mark { font-size: 1.05rem; letter-spacing: .2em; }
+    .nav { justify-content: space-between; }
+    .meters, .ledger, .flights { grid-template-columns: minmax(0, 1fr); }
+    .flights > div + div { border-left: 0; border-top: 1.5px dashed var(--line); }
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 130px; }
+    .g1 { grid-column: span 2; grid-row: span 2; }
+    .g2, .g3, .g4, .g5, .g6 { grid-column: span 1; }
+    .day summary { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .day-body { padding-left: 0; }
+    .others { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stop b { font-size: var(--step-1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+  .mark { display:inline-flex; align-items:center; gap:12px; }
+  .mark .emblem { width:40px; height:40px; border-radius:50%; flex:none; box-shadow:0 0 0 1px color-mix(in srgb, var(--brass) 55%, transparent); }
+  .mark b { font-size:.62em; }
+  footer .logo-full { display:block; width:min(260px,100%); height:auto; border-radius:4px; }
+
+  /* Foto aérea clara: escurece mais o lado do texto */
+  .hero::before { background: linear-gradient(90deg, rgba(6,12,22,.9) 0%, rgba(6,12,22,.72) 45%, rgba(6,12,22,.2) 80%),
+                              linear-gradient(0deg, rgba(6,12,22,.75) 0%, transparent 40%); }
+  .hero::before { z-index: 1; }
+  .hero-inner { z-index: 2; }
+  /* Simulação do grupo de 7 */
+  .groupcard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--surface); }
+  .groupcard > div { padding: 18px 20px; display: grid; gap: 2px; align-content: start; }
+  .groupcard > div + div { border-left: 1.5px dashed var(--line); }
+  .groupcard .k, .sizes .k { font-family: var(--mono); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .groupcard b { font-family: var(--display); font-size: var(--step-2); font-weight: 500; line-height: 1.1; }
+  .groupcard span:last-child { font-size: .86rem; color: var(--muted); }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  tr.total td { font-weight: 600; border-top: 1px solid var(--ink); }
+  .st { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 8px; }
+  .sizes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .sizes > div { padding: 14px 16px; border: 1px solid var(--line); display: grid; gap: 2px; }
+  .sizes b { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .sizes .on { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 8%, var(--surface)); }
+  .sizes span:last-child:not(.k) { font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+  @media (max-width: 620px) {
+    .groupcard, .sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .groupcard > div:nth-child(3) { border-left: 0; }
+    .groupcard > div:nth-child(n+3) { border-top: 1.5px dashed var(--line); }
+  }
+</style>
+</head>
+<body>
+<div class="draft">DESIGN DRAFT · stock photos stand in for our own · <b>TBD</b> = waiting for data · <b>SAMPLE</b> = placeholder text · prices and dates simulate a private group of 7</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="mark" href="index.html"><img class="emblem" src="static/emblem.png" alt="" width="40" height="40"><span>MUNAY <b>World Explorers</b></span></a>
+    <ul>
+      <li><a href="index.html#journeys">All journeys</a></li>
+      <li><a href="#days">Day by day</a></li>
+      <li><a href="#group">Your group</a></li>
+      <li><a href="#dates">Dates</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn" href="#contact">Contact us</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img src="static/draft/pb-areia-vermelha.jpg" alt="Aerial view of the Areia Vermelha sandbank and reef pools off Cabedelo">
+  <div class="wrap hero-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#journeys">Journeys</a><span>/</span><span>South America</span><span>/</span><span>Brazil</span></nav>
+    <h1>João Pessoa <em>&amp;</em> the Paraíba coast</h1>
+    <p class="lede">Where the Americas begin: warm reef pools, red cliffs and a Baroque old town at the easternmost point of the continent. <span class="sample">Sample</span></p>
+    <div class="pass" role="group" aria-label="Journey at a glance">
+      <div><span class="k">Route</span><span class="route">JPA <i></i> JPA</span></div>
+      <div><span class="k">Days · nights</span><span class="v">7 · 6</span></div>
+      <div><span class="k">From</span><span class="v">US$ 2,480 <span class="sample">Sample</span></span></div>
+      <div><span class="k">Group</span><span class="v">7 travellers</span></div>
+      <div><span class="k">Next departure</span><span class="v">11 Sep 2027 <span class="sample">Sample</span></span></div>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="On this page">
+  <div class="wrap">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#days">Day by day</a></li>
+      <li><a href="#included">What's included</a></li>
+      <li><a href="#group">Your group of 7</a></li>
+      <li><a href="#practical">Practical info</a></li>
+      <li><a href="#dates">Dates &amp; prices</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap layout">
+  <main class="content">
+
+    <section class="block" id="overview">
+      <div class="block-head">
+        <span class="label">Overview <span class="sample">Sample</span></span>
+        <h2>The first sunrise in the Americas, and a week of warm sea</h2>
+      </div>
+      <div class="prose">
+        <p>João Pessoa sits at the very tip of Brazil, where the continent reaches furthest into the Atlantic. It is one of the oldest cities in the country, with a gilded Baroque convent at its heart, and one of the greenest, with a beachfront where no building may rise above a few storeys.</p>
+        <p>At low tide the reef offshore turns into clear natural pools, reached by boat. South of the city, red cliffs and coconut groves fall to quiet beaches; to the north, the day ends on the Paraíba river with Ravel’s Bolero played on a saxophone as the sun goes down.</p>
+        <p>This journey is planned for a private group of seven: one van, one guide and boats of your own, at your own pace.</p>
+      </div>
+
+      <div class="block-head" style="margin-top:12px">
+        <span class="label">Is this journey for me? <span class="sample">Sample</span></span>
+      </div>
+      <dl class="meters">
+        <div><dt>Beach &amp; sea <span>5/5</span></dt><dd><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></dd></div>
+        <div><dt>Nature <span>4/5</span></dt><dd><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></dd></div>
+        <div><dt>Food &amp; drink <span>4/5</span></dt><dd><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></dd></div>
+        <div><dt>Culture &amp; history <span>3/5</span></dt><dd><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></dd></div>
+        <div><dt>Pace <span>Relaxed</span></dt><dd><i class="on"></i><i class="on"></i><i></i><i></i><i></i></dd></div>
+        <div><dt>Walking <span>Light, on sand</span></dt><dd><i class="on"></i><i class="on"></i><i></i><i></i><i></i></dd></div>
+      </dl>
+    </section>
+
+    <section class="block" aria-label="Photos">
+      <div class="gallery">
+        <figure class="g1"><img src="static/draft/pb-picaozinho.jpg" alt="Boats moored at the Picãozinho reef at low tide" loading="lazy"><figcaption>Picãozinho · João Pessoa</figcaption></figure>
+        <figure class="g2"><img src="static/draft/pb-sao-francisco.jpg" alt="Cloister of the São Francisco convent" loading="lazy"><figcaption>São Francisco · Old town</figcaption></figure>
+        <figure class="g3"><img src="static/draft/pb-tambau.jpg" alt="Tambaú beachfront with coconut palms" loading="lazy"><figcaption>Tambaú · João Pessoa</figcaption></figure>
+        <figure class="g4"><img src="static/draft/pb-sao-francisco-interior.jpg" alt="Gilded Baroque interior of the São Francisco church" loading="lazy"><figcaption>Baroque gold · Old town</figcaption></figure>
+        <figure class="g5"><img src="static/draft/pb-tabatinga.jpg" alt="Tabatinga beach with cliffs and palms" loading="lazy"><figcaption>Tabatinga · South coast</figcaption></figure>
+        <figure class="g6"><img src="static/draft/pb-piscinas.jpg" alt="Natural reef pools with boats and the city behind" loading="lazy"><figcaption>Natural pools · Tambaú</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block" id="days">
+      <div class="block-head">
+        <span class="label">Day by day <span class="sample">Sample</span></span>
+        <h2>The route</h2>
+        <p class="note">A sample plan to show the format. The boat days follow the tide table, so their order is set once the dates are fixed.</p>
+      </div>
+      <div class="routemap" aria-label="Route: South coast, João Pessoa, Cabedelo">
+        <div class="stop"><b>South coast</b><span>Day trip</span></div>
+        <div class="stop"><b>João Pessoa</b><span>6 nights</span></div>
+        <div class="stop"><b>Cabedelo</b><span>Day trip</span></div>
+      </div>
+      <div class="days">
+        <details class="day" open>
+          <summary><span class="n">Day 01</span><h3>Welcome to João Pessoa</h3><span class="stay">Night in João Pessoa</span></summary>
+          <div class="day-body">
+            <p>Arrival at João Pessoa airport and private transfer to the beachfront hotel in Cabo Branco. An evening walk along the seafront, then a welcome dinner of Paraíba seafood with the group and your guide.</p>
+            <p class="inc"><strong>Included</strong> <span>Transfer · welcome dinner</span></p>
+          </div>
+        </details>
+        <details class="day">
+          <summary><span class="n">Day 02</span><h3>Where the Americas begin, and the gilded old town</h3><span class="stay">Night in João Pessoa</span></summary>
+          <div class="day-body">
+            <p>Sunrise at Ponta do Seixas, the easternmost point of the Americas, and the Cabo Branco lighthouse on the cliff above it. In the afternoon, the old town: the Baroque church and convent of São Francisco, the colourful houses of Praça Antenor Navarro, and sunset over the Sanhauá river from the terrace of the old Hotel Globo.</p>
+            <p class="inc"><strong>Included</strong> <span>Guide · van · entrance fees · lunch</span></p>
+          </div>
+        </details>
+        <details class="day">
+          <summary><span class="n">Day 03</span><h3>The natural pools of Picãozinho</h3><span class="stay">Night in João Pessoa</span></summary>
+          <div class="day-body">
+            <p>At low tide a private boat takes the group out to the Picãozinho reef, where the sea drains into warm, clear pools full of fish. Snorkels provided. Afternoon free on Tambaú beach, or a visit to the craft market for lace, ceramics and leather.</p>
+            <p class="inc"><strong>Included</strong> <span>Private boat · snorkel gear</span></p>
+          </div>
+        </details>
+        <details class="day">
+          <summary><span class="n">Day 04</span><h3>Red cliffs of the south coast</h3><span class="stay">Night in João Pessoa</span></summary>
+          <div class="day-body">
+            <p>A day along the coast south of the city: the coconut groves of Coqueirinho, the coloured cliffs of Tabatinga and a long seafood lunch with your feet in the sand.</p>
+            <p class="inc"><strong>Included</strong> <span>Guide · van · lunch</span></p>
+          </div>
+        </details>
+        <details class="day">
+          <summary><span class="n">Day 05</span><h3>Areia Vermelha and the Jacaré sunset</h3><span class="stay">Night in João Pessoa</span></summary>
+          <div class="day-body">
+            <p>A morning on Areia Vermelha, a sandbank in the open sea off Cabedelo that only appears at low tide. In the late afternoon, the riverside at Praia do Jacaré, where every evening a saxophonist plays Ravel’s Bolero from a boat as the sun sets.</p>
+            <p class="inc"><strong>Included</strong> <span>Private boat · van · sunset table</span></p>
+          </div>
+        </details>
+        <details class="day">
+          <summary><span class="n">Day 06</span><h3>A day of your own</h3><span class="stay">Night in João Pessoa</span></summary>
+          <div class="day-body">
+            <p>Free time at the hotel and the beach, or one of the optional experiences below. In the evening, a farewell dinner with the group.</p>
+            <p class="inc"><strong>Included</strong> <span>Farewell dinner</span></p>
+          </div>
+        </details>
+        <details class="day">
+          <summary><span class="n">Day 07</span><h3>Até logo</h3><span class="stay">Departure from João Pessoa</span></summary>
+          <div class="day-body">
+            <p>Breakfast and private transfer to the airport.</p>
+            <p class="inc"><strong>Included</strong> <span>Transfer</span></p>
+          </div>
+        </details>
+      </div>
+      <p class="disclaimer">The itinerary may change because of tides, weather or other local conditions. Wording of this notice <span class="tbd">TBD</span></p>
+    </section>
+
+    <section class="block" id="included">
+      <div class="block-head">
+        <span class="label">What’s included</span>
+        <h2>Taken care of, and what is up to you</h2>
+        <p class="note">The rows show what a journey like this usually covers. Munay World Explorers confirms each one.</p>
+      </div>
+      <div class="ledger">
+        <div>
+          <h3>Included</h3>
+          <ul>
+            <li><span>Beachfront hotel, 6 nights (category)</span><span class="tbd">TBD</span></li>
+            <li><span>Breakfast</span><span class="tbd">TBD</span></li>
+            <li><span>Welcome and farewell dinners, 3 lunches</span><span class="tbd">TBD</span></li>
+            <li><span>Private van and driver, all week</span><span class="tbd">TBD</span></li>
+            <li><span>Private boat trips</span><span class="tbd">TBD</span></li>
+            <li><span>Bilingual guide with the group</span><span class="tbd">TBD</span></li>
+            <li><span>Entrance fees</span><span class="tbd">TBD</span></li>
+            <li><span>Travel insurance</span><span class="tbd">TBD</span></li>
+          </ul>
+        </div>
+        <div class="no">
+          <h3>Not included</h3>
+          <ul>
+            <li><span>Flights to João Pessoa</span><span class="tbd">TBD</span></li>
+            <li><span>Visa fees, if any</span><span class="tbd">TBD</span></li>
+            <li><span>Personal expenses</span><span class="tbd">TBD</span></li>
+            <li><span>Optional experiences</span><span class="tbd">TBD</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="block-head" style="margin-top:12px">
+        <span class="label">Optional experiences <span class="sample">Sample</span></span>
+      </div>
+      <div class="ideas">
+        <span>Forró night</span><span>Tapioca and regional cooking class</span><span>Buggy along the south coast</span><span>Sunset kayak on the river</span><span>Scuba dive at the reef</span><span>Manatees at Barra de Mamanguape</span>
+      </div>
+    </section>
+
+    <section class="block" id="group">
+      <div class="block-head">
+        <span class="label">Your group of 7 <span class="sample">Simulation</span></span>
+        <h2>How a private group of seven travels</h2>
+        <p class="note">A simulation to show how the page presents a closed group. Rooms, vehicle and prices are examples until Munay World Explorers sets the real ones.</p>
+      </div>
+      <div class="groupcard">
+        <div><span class="k">Travellers</span><b>7</b><span>adults, one private group</span></div>
+        <div><span class="k">Rooms</span><b>4</b><span>3 double or twin + 1 single</span></div>
+        <div><span class="k">On the road</span><b>1 van</b><span>15 seats, room for luggage</span></div>
+        <div><span class="k">Guide</span><b>1</b><span>bilingual, all week</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">For this group</th><th scope="col">Rooms</th><th scope="col" class="num">Per person</th><th scope="col" class="num">Subtotal</th></tr></thead>
+          <tbody>
+            <tr><td>6 travellers sharing</td><td>3 double or twin</td><td class="num">US$ 2,480</td><td class="num">US$ 14,880</td></tr>
+            <tr><td>1 traveller on their own</td><td>1 single</td><td class="num">US$ 3,200</td><td class="num">US$ 3,200</td></tr>
+            <tr class="total"><td>Group of 7</td><td>4 rooms</td><td class="num"></td><td class="num">US$ 18,080</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The single room adds a supplement of US$ 720. Van, guide and boats are shared, so the price per person falls as the group grows, up to 20 travellers (from 13, a minibus and a second guide):</p>
+      <div class="sizes" aria-label="Price per person by group size">
+        <div><span class="k">4 travellers</span><b>US$ 3,150</b></div>
+        <div class="on"><span class="k">7 travellers</span><b>US$ 2,480</b><span>this group</span></div>
+        <div><span class="k">10 travellers</span><b>US$ 2,190</b></div>
+        <div><span class="k">15 travellers</span><b>US$ 1,990</b></div>
+        <div><span class="k">20 travellers</span><b>US$ 1,890</b><span>maximum</span></div>
+      </div>
+    </section>
+
+    <section class="block" id="practical">
+      <div class="block-head">
+        <span class="label">Practical info</span>
+        <h2>Before you pack</h2>
+      </div>
+      <div class="acc">
+        <details><summary>Where we stay</summary><div><p>A beachfront hotel in Cabo Branco or Tambaú, close to the seafront promenade. Hotel name and category <span class="tbd">TBD</span></p></div></details>
+        <details><summary>Getting around</summary><div><p>The group has its own van and driver for the whole week. The airport is about 40 minutes from the beach hotels; the old town about 20.</p></div></details>
+        <details><summary>Your guide</summary><div><p>Who travels with the group, and in which languages <span class="tbd">TBD</span></p></div></details>
+        <details><summary>Tides</summary><div><p>The natural pools and the Areia Vermelha sandbank can only be visited at low tide, best around the new and full moon. The boat days are fixed from the tide table once the dates are set.</p></div></details>
+        <details><summary>Single rooms</summary><div><p>In this simulation one of the seven travels on their own, with a supplement of US$ 720. Real availability and supplement <span class="tbd">TBD</span></p></div></details>
+      </div>
+
+      <div class="block-head" style="margin-top:12px"><span class="label">Flights</span></div>
+      <div class="flights">
+        <div><span class="k">Arrive</span><span class="code">JPA</span><span>João Pessoa · Castro Pinto</span></div>
+        <div><span class="k">Depart</span><span class="code">JPA</span><span>João Pessoa · Castro Pinto</span></div>
+      </div>
+      <p class="note">There are daily connections from São Paulo, Rio de Janeiro and Brasília; Recife airport, two hours away by road, is an alternative. Flights included? <span class="tbd">TBD</span></p>
+    </section>
+
+    <section class="block" id="dates">
+      <div class="block-head">
+        <span class="label">Dates &amp; prices <span class="sample">Simulation</span></span>
+        <h2>Departures</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Departure</th><th scope="col">Return</th><th scope="col">Price per person</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td>Sat 11 Sep 2027</td><td>Fri 17 Sep 2027</td><td>US$ 2,480</td><td><span class="st" style="--c:var(--ink)"></span>Confirmed · private group of 7</td></tr>
+            <tr><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td></tr>
+            <tr><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="status" aria-label="Departure status">
+        <span><i style="--c:var(--sea)"></i>Open for booking</span>
+        <span><i style="--c:var(--ink)"></i>Confirmed</span>
+        <span><i style="--c:var(--brass)"></i>Last places</span>
+        <span><i style="--c:var(--line)"></i>Full</span>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="block-head">
+        <span class="label">FAQ</span>
+        <h2>Questions</h2>
+      </div>
+      <div class="faq-groups">
+        <div class="faq-group acc">
+          <h3>About this journey</h3>
+          <details><summary>Where and when do we meet on day one?</summary><div><p><span class="tbd">TBD</span></p></div></details>
+          <details><summary>Do I need to be a good swimmer?</summary><div><p>No. At low tide the natural pools are shallow and calm, and life jackets are on board. Snorkelling is optional.</p></div></details>
+          <details><summary>Can we bring our own group?</summary><div><p>Yes. This page shows a private group of seven, but groups can be of up to 20 travellers; the price per person falls as the group grows.</p></div></details>
+        </div>
+        <div class="faq-group acc">
+          <h3>About Munay World Explorers</h3>
+          <details><summary>How do I book and pay?</summary><div><p><span class="tbd">TBD</span></p></div></details>
+          <details><summary>Can I change or cancel?</summary><div><p><span class="tbd">TBD</span></p></div></details>
+          <details><summary>Can I travel solo?</summary><div><p><span class="tbd">TBD</span></p></div></details>
+        </div>
+        <div class="faq-group acc">
+          <h3>About Brazil</h3>
+          <details><summary>Do I need a visa?</summary><div><p>It depends on your passport. Since April 2025, citizens of the United States, Canada and Australia need an e-visa, applied for online before travel. Most European and South American passports enter without a visa for up to 90 days. Check with the Brazilian consulate before booking.</p></div></details>
+          <details><summary>What is the time difference?</summary><div><p>João Pessoa is on Brasília time, UTC−3, with no daylight saving. That is 1 or 2 hours ahead of New York and 4 or 5 hours behind central Europe.</p></div></details>
+          <details><summary>What currency is used, and how do I pay?</summary><div><p>The Brazilian real (BRL). Cards are accepted almost everywhere, including at many beach kiosks; carry a little cash for small vendors and boat tips.</p></div></details>
+          <details><summary>Should I tip?</summary><div><p>Restaurants usually add a 10% service charge to the bill. Tips for guides, drivers and boat crews are welcome but not expected.</p></div></details>
+          <details><summary>Which plugs are used?</summary><div><p>Type N (three round pins) and the older Type C, at 220 V in João Pessoa. Bring an adapter; check hair dryers and other appliances.</p></div></details>
+          <details><summary>Will I have internet?</summary><div><p>Yes. An eSIM is the easiest option, and hotels and most restaurants have free Wi-Fi.</p></div></details>
+          <details><summary>When is the best time to go?</summary><div>
+            <ul>
+              <li><b>September to February</b>: the driest and sunniest months, with steady sea breezes.</li>
+              <li><b>April to July</b>: the rainy season, with short tropical showers and greener landscapes.</li>
+              <li>It is warm all year, around 26–30 °C, and the sea stays close to 27 °C.</li>
+            </ul>
+          </div></details>
+          <details><summary>A few useful words</summary><div><p><b>Olá</b>: hello · <b>Obrigado / Obrigada</b>: thank you · <b>Com licença</b>: excuse me · <b>Que delícia!</b>: delicious! · <b>Oxente!</b>: the northeast’s favourite word for surprise</p></div></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="book" aria-label="Booking">
+    <div class="from"><span class="k">From, per person · group of 7</span><span class="price">US$ 2,480</span><span class="sample" style="justify-self:start">Simulation</span></div>
+    <a class="btn" href="#group">See the group price</a>
+    <a class="btn btn-ghost" href="#contact">Talk to us</a>
+    <ul>
+      <li><span>Group of 7, total</span><span>US$ 18,080</span></li>
+      <li><span>Single supplement</span><span>US$ 720</span></li>
+      <li><span>Deposit</span><span class="tbd">TBD</span></li>
+      <li><span>Free changes until</span><span class="tbd">TBD</span></li>
+    </ul>
+  </aside>
+</div>
+
+<section style="padding-block: 0 clamp(72px, 10vw, 120px)">
+  <div class="wrap block">
+    <div class="block-head"><span class="label">Other journeys</span><h2>Where next?</h2></div>
+    <div class="others">
+      <a href="roteiro-equador.html"><div class="ph"><img src="static/draft/galapagos.jpg" alt="" loading="lazy"></div><span>Ecuador</span><b>Quito &amp; Galápagos</b></a>
+      <a href="index.html#journeys"><div class="ph"><img src="static/draft/andes.jpg" alt="" loading="lazy"></div><span>Peru</span><b>Cusco &amp; Machu Picchu</b></a>
+      <a href="roteiro-japao.html"><div class="ph"><img src="static/draft/japan.jpg" alt="" loading="lazy"></div><span>Japan</span><b>Tokyo, Kyoto &amp; Osaka</b></a>
+      <a href="index.html#journeys"><div class="ph"><img src="static/draft/italy.jpg" alt="" loading="lazy"></div><span>Italy</span><b>Rome, Venice &amp; Milan</b></a>
+      <a href="index.html#journeys"><div class="ph"><img src="static/draft/hawaii.jpg" alt="" loading="lazy"></div><span>Hawaii</span><b>Maui, Kauai &amp; Oahu</b></a>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <img src="static/draft/joao-pessoa.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <span class="label" style="color:#e2bd6f">Contact</span>
+    <h2>One call. One decision. <em>Paraíba.</em></h2>
+    <p>Tell us when your group would like to travel. We take care of the rest.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+      <a class="btn" href="#contact">WhatsApp · TBD</a>
+      <a class="btn" href="mailto:tamara@munayworldexplorers.com" style="background:transparent;color:var(--on-night);border-color:rgba(243,239,230,.55)">tamara@munayworldexplorers.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row"><a href="index.html"><img class="logo-full" style="width:200px" src="static/logo-full.jpg" alt="Munay World Explorers"></a><span>Extraordinary journeys for those who crave elegance, adventure and culture.</span></div>
+    <div class="legal">© 2026 Munay World Explorers · address and registration TBD</div>
+    <div class="credits">Draft photos from Wikimedia Commons, placeholders until our own arrive: Areia Vermelha and Picãozinho, Ministério do Turismo / MTur Destinos (public domain) · São Francisco cloister, AndreiaSolha (CC BY-SA 4.0) · São Francisco interior, Rogerio121402 (CC BY-SA 4.0) · Tambaú, Rosanetur (CC BY 2.0) · Tabatinga, Marinelson Almeida (CC BY 2.0) · Tabatinga cliffs, Matheus Jampa da Silva (CC BY-SA 4.0) · Picãozinho natural pools, Bruno Chacon Pessoa (CC BY-SA 4.0) · Kinkaku-ji, Basile Morin (CC BY-SA 4.0) · Galápagos, Bernard Gagnon (CC BY-SA 4.0) · Machu Picchu, Diego Delso (CC BY-SA 4.0) · Canal Grande, Wolfgang Moroder (CC BY-SA 3.0) · Na Pali Coast, dronepicr (CC BY 2.0)</div>
+  </div>
+</footer>
+
+</body>
+</html>
