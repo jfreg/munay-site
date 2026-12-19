@@ -262,6 +262,22 @@
   .promise .wrap { position:relative; }
   .promise .globe { position:absolute; right:-70px; top:-30px; width:min(440px,50vw); height:auto; color:#e2bd6f; opacity:.13; pointer-events:none; }
   @media (max-width: 620px) { .orbit { display:none; } .promise .globe { opacity:.08; } }
+  /* Roteiro principal (Equador): cartão largo no topo da grade */
+  .poster.featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .poster.featured .poster-art { aspect-ratio: auto; min-height: 380px; }
+  .poster.featured .ticket { border-top: 1px solid var(--line); border-left: 0; align-content: center; gap: 18px; padding: clamp(22px, 3vw, 40px); }
+  .poster.featured .ticket::before { left: 0; right: auto; top: 14px; bottom: 14px; border-top: 0; border-left: 1.5px dashed var(--line); }
+  .poster.featured h3 { font-size: var(--step-3); }
+  .poster.featured .pitch { color: var(--muted); }
+  .poster.featured .facts { grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .poster.featured .btn { justify-self: start; }
+  .poster.featured:hover .btn { background: transparent; color: var(--brass); }
+  .sample { font-family: var(--mono); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sea); border: 1px solid currentColor; border-radius: 3px; padding: 1px 5px; white-space: nowrap; vertical-align: middle; }
+  .first-trip { justify-self: start; font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: #f1d18f; text-decoration: none; border-bottom: 1px solid rgba(241,209,143,.45); padding-bottom: 3px; margin-top: 6px; }
+  .first-trip:hover { border-bottom-color: #f1d18f; }
+  @media (max-width: 980px) { .poster.featured { grid-template-columns: minmax(0, 1fr); } .poster.featured .poster-art { aspect-ratio: 16 / 10; min-height: 0; }
+    .poster.featured .ticket { border-top: 0; border-left: 1px solid var(--line); }
+    .poster.featured .ticket::before { left: 14px; right: 14px; top: 0; bottom: auto; border-left: 0; border-top: 1.5px dashed var(--line); } }
 </style>
 </head>
 <body>
@@ -303,6 +319,7 @@
       <a class="btn" href="#journeys">Explore our journeys</a>
       <a class="btn btn-line" href="#contact">Talk to us</a>
     </div>
+    <a class="first-trip" href="roteiro-equador.html">Our first journey · Quito &amp; Galápagos →</a>
   </div>
   <div class="hero-foot">
     <div class="wrap"><span><b>7</b> journeys</span><span><b>4</b> continents</span><span><b>5</b> languages</span><span>Groups of up to <b>20</b></span></div>
@@ -336,11 +353,15 @@
     </div>
 
     <div class="posters">
-      <a class="poster" href="roteiro-equador.html">
-        <div class="poster-art"><canvas class="art" data-scene="galapagos" aria-hidden="true"></canvas><img class="photo" src="static/draft/galapagos.jpg" alt="Sea lion pup on a Galápagos beach" loading="lazy" onerror="this.remove()"><span class="country">Ecuador</span><span class="title">Quito &amp; Galápagos</span></div>
+      <a class="poster featured" href="roteiro-equador.html">
+        <div class="poster-art"><canvas class="art" data-scene="galapagos" aria-hidden="true"></canvas><img class="photo" src="static/draft/ec-bartolome.jpg" alt="Pinnacle Rock and the twin bays of Bartolomé island, Galápagos" loading="lazy" onerror="this.remove()"><span class="country">Ecuador</span></div>
         <div class="ticket">
+          <span class="label">Our first journey</span>
+          <h3>Quito &amp; Galápagos</h3>
+          <p class="pitch">From a golden colonial capital high in the Andes to the islands that taught Darwin how life changes: a week on both sides of the equator.</p>
           <div class="route">UIO <i></i> GPS</div>
-          <dl class="facts"><div><dt>Days</dt><dd>8 · 7 nights</dd></div><div><dt>Group</dt><dd>10 travellers</dd></div><div class="c3"><dt>Coordinates</dt><dd class="coord">0.74°S 90.31°W</dd></div></dl>
+          <dl class="facts"><div><dt>Days</dt><dd>8 · 7 nights</dd></div><div><dt>Group</dt><dd>10 travellers</dd></div><div><dt>From</dt><dd>US$ 5,900 <span class="sample">Sample</span></dd></div><div><dt>Next departure</dt><dd>6 Mar 2027 <span class="sample">Sample</span></dd></div></dl>
+          <span class="btn">See the journey</span>
         </div>
       </a>
       <a class="poster" href="#contact">
