@@ -272,9 +272,29 @@
   .mark .emblem { width:40px; height:40px; border-radius:50%; flex:none; box-shadow:0 0 0 1px color-mix(in srgb, var(--brass) 55%, transparent); }
   .mark b { font-size:.62em; }
   footer .logo-full { display:block; width:min(260px,100%); height:auto; border-radius:4px; }
+  /* Motivos do logo: estrela-bússola e órbita com avião (iguais aos da home). */
+  .star-rule { display:flex; align-items:center; gap:14px; width:min(420px,80%); margin:0 auto 30px; color:var(--brass); }
+  .star-rule::before, .star-rule::after { content:""; flex:1; height:1px; background:linear-gradient(to right, transparent, currentColor); }
+  .star-rule::after { background:linear-gradient(to left, transparent, currentColor); }
+  .star-rule svg { width:26px; height:26px; flex:none; }
+  .final .star-rule { color:#e2bd6f; margin-bottom:0; }
+  .hero svg.orbit { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; color:#e7c27a; }
+  .orbit .trail { fill:none; stroke:url(#trail-grad); stroke-width:2; stroke-linecap:round; stroke-dasharray:1; animation:trail 2.4s .3s cubic-bezier(.5,0,.2,1) both; }
+  .orbit .plane { animation:plane-in .6s 2.4s ease-out both; }
+  @keyframes trail { from { stroke-dashoffset:1; } }
+  @keyframes plane-in { from { opacity:0; } }
+  @media (max-width: 620px) { .hero svg.orbit { display:none; } }
+  @media (prefers-reduced-motion: reduce) { .orbit .trail, .orbit .plane { animation:none; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="compass" viewBox="-50 -50 100 100">
+    <path d="M0-50 6-6 50 0 6 6 0 50-6 6-50 0-6-6Z" fill="currentColor"/>
+    <path d="M0-50 6-6 0 0ZM50 0 6 6 0 0ZM0 50-6 6 0 0ZM-50 0-6-6 0 0Z" fill="#fff" opacity=".35"/>
+    <path d="M-24-24 3-3 0 0ZM24-24 3 3 0 0ZM24 24-3 3 0 0ZM-24 24-3-3 0 0Z" fill="currentColor" opacity=".75"/>
+  </symbol>
+</svg>
 <div class="draft">DESIGN DRAFT · stock photos stand in for our own · <b>TBD</b> = waiting for data · <b>SAMPLE</b> = placeholder text written to show the format</div>
 
 <header>
@@ -293,6 +313,11 @@
 
 <section class="hero" id="top">
   <img src="static/draft/jp-fuji.jpg" alt="Chureito Pagoda and Mount Fuji in autumn">
+  <svg class="orbit" viewBox="0 0 1200 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs><linearGradient id="trail-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".6" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity=".95"/></linearGradient></defs>
+    <path class="trail" pathLength="1" d="M780 520 Q1060 470 1135 175"/>
+    <path class="plane" fill="currentColor" transform="translate(1139 152) rotate(-80) scale(1.3)" d="M20 0 6-2-4-14h-4l6 12h-10l-4-5h-3l3 7-3 7h3l4-5h10l-6 12h4L6 2Z"/>
+  </svg>
   <div class="wrap hero-inner">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#journeys">Journeys</a><span>/</span><span>Asia</span><span>/</span><span>Japan</span></nav>
     <h1>Tokyo, Kyoto <em>&amp;</em> Osaka</h1>
@@ -572,6 +597,7 @@
 
 <section style="padding-block: 0 clamp(72px, 10vw, 120px)">
   <div class="wrap block">
+    <div class="star-rule" aria-hidden="true"><svg><use href="#compass"/></svg></div>
     <div class="block-head"><span class="label">Other journeys</span><h2>Where next?</h2></div>
     <div class="others">
       <a href="roteiro-equador.html"><div class="ph"><img src="static/draft/galapagos.jpg" alt="" loading="lazy"></div><span>Ecuador</span><b>Quito &amp; Galápagos</b></a>
@@ -589,6 +615,7 @@
     <span class="label" style="color:#e2bd6f">Contact</span>
     <h2>One call. One decision. <em>Japan.</em></h2>
     <p>Tell us when you would like to travel. We take care of the rest.</p>
+    <div class="star-rule" aria-hidden="true"><svg><use href="#compass"/></svg></div>
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
       <a class="btn" href="#contact">WhatsApp · TBD</a>
       <a class="btn" href="mailto:tamara@munayworldexplorers.com" style="background:transparent;color:var(--on-night);border-color:rgba(243,239,230,.55)">tamara@munayworldexplorers.com</a>
